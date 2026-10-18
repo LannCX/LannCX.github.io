@@ -10,9 +10,9 @@
 
   function readLanguage() {
     try {
-      return localStorage.getItem("site-language") === "zh" ? "zh" : "en";
+      return localStorage.getItem("site-language") === "en" ? "en" : "zh";
     } catch (error) {
-      return "en";
+      return "zh";
     }
   }
 
