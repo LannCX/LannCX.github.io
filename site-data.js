@@ -90,7 +90,8 @@
   function authorLine(authors) {
     const paragraph = element("p", "paper-authors");
     authors.split(";").map((author) => author.trim()).filter(Boolean).forEach((author, index, list) => {
-      paragraph.appendChild(author === "Xu Chen" ? element("strong", "", author) : document.createTextNode(author));
+      const isOwner = author === "Xu Chen" || author === "Xu Chen*";
+      paragraph.appendChild(isOwner ? element("strong", "", author) : document.createTextNode(author));
       if (index < list.length - 1) paragraph.appendChild(document.createTextNode(", "));
     });
     return paragraph;
